@@ -330,7 +330,7 @@ export function PostRideForm({
 
         {/* Driver Identity Context */}
         {driver ? (
-          <div className="flex items-center gap-2.5 rounded-xl border border-sage bg-sage-muted px-3.5 py-2.5">
+          <div className="flex items-center gap-2.5 rounded-xl border border-sage-border bg-sage-muted px-3.5 py-2.5">
             <Avatar className="size-8 border border-border">
               <AvatarFallback className="bg-forest font-heading text-xs font-bold text-primary-foreground">
                 {driver.initials}
@@ -344,7 +344,10 @@ export function PostRideForm({
                 )}
               </span>
               <span className="text-muted-text">
-                {driver.vehicle} · {driver.plateNumber}
+                {driver.vehicle} ·{" "}
+                <span className="font-mono font-medium text-ink-secondary">
+                  {driver.plateNumber}
+                </span>
               </span>
             </div>
           </div>
@@ -405,7 +408,7 @@ export function PostRideForm({
                       className="min-w-44 rounded-xl border border-border bg-card p-1 shadow-lg ring-0"
                     >
                       <SelectGroup>
-                        <SelectLabel className="px-2.5 py-1.5 text-[11px] font-semibold text-muted-text uppercase">
+                        <SelectLabel className="px-2.5 py-1.5 text-xs font-semibold tracking-wider text-muted-text uppercase">
                           From
                         </SelectLabel>
                         {RWANDA_CITIES.map((city) => (
@@ -435,10 +438,10 @@ export function PostRideForm({
                         type="button"
                         onClick={() => setOriginHub(hub)}
                         className={cn(
-                          "h-6 rounded-full border px-2 text-[11px] font-medium transition-colors",
+                          "h-6 rounded-full border px-2 text-xs font-medium transition-colors",
                           originHub === hub
-                            ? "border-forest/30 bg-sage text-forest"
-                            : "border-border bg-card text-muted-text hover:text-ink"
+                            ? "border-sage-border bg-sage text-forest"
+                            : "border-border bg-card text-muted-text hover:border-border-strong hover:text-ink"
                         )}
                       >
                         {hub}
@@ -489,7 +492,7 @@ export function PostRideForm({
                       className="min-w-44 rounded-xl border border-border bg-card p-1 shadow-lg ring-0"
                     >
                       <SelectGroup>
-                        <SelectLabel className="px-2.5 py-1.5 text-[11px] font-semibold text-muted-text uppercase">
+                        <SelectLabel className="px-2.5 py-1.5 text-xs font-semibold tracking-wider text-muted-text uppercase">
                           To
                         </SelectLabel>
                         {RWANDA_CITIES.map((city) => (
@@ -519,10 +522,10 @@ export function PostRideForm({
                         type="button"
                         onClick={() => setDestinationHub(hub)}
                         className={cn(
-                          "h-6 rounded-full border px-2 text-[11px] font-medium transition-colors",
+                          "h-6 rounded-full border px-2 text-xs font-medium transition-colors",
                           destinationHub === hub
-                            ? "border-terracotta/40 bg-terracotta-soft text-terracotta"
-                            : "border-border bg-card text-muted-text hover:text-ink"
+                            ? "border-terracotta-border bg-terracotta-soft text-terracotta"
+                            : "border-border bg-card text-muted-text hover:border-border-strong hover:text-ink"
                         )}
                       >
                         {hub}
@@ -662,7 +665,7 @@ export function PostRideForm({
                   <TabsList className="h-9 rounded-xl bg-cream p-1 ring-1 ring-border">
                     <TabsTrigger
                       value="both"
-                      className="h-7 gap-1 rounded-lg px-2.5 text-xs font-semibold text-muted-text hover:text-ink data-active:bg-forest data-active:text-primary-foreground! data-active:hover:text-primary-foreground!"
+                      className="h-7 gap-1 rounded-lg px-2.5 text-xs font-semibold text-muted-text hover:text-ink data-active:bg-brand-anchor data-active:text-on-brand-anchor! data-active:hover:text-on-brand-anchor!"
                     >
                       <Layers className="size-3" />
                       Both
@@ -687,7 +690,7 @@ export function PostRideForm({
 
               {/* Seats Block */}
               {carryMode !== "goods" && (
-                <div className="flex flex-col gap-3.5 rounded-xl border border-sage bg-sage-muted/75 p-4">
+                <div className="flex flex-col gap-3.5 rounded-xl border border-sage-border bg-sage-muted/75 p-4">
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div className="flex flex-col">
                       <span className="inline-flex items-center gap-1.5 text-xs font-bold text-forest uppercase">
@@ -894,7 +897,7 @@ export function PostRideForm({
             {formError && (
               <p
                 role="alert"
-                className="rounded-xl border border-destructive/30 bg-destructive/5 px-3.5 py-2.5 text-xs font-medium text-destructive"
+                className="rounded-xl border border-destructive-border bg-destructive-soft px-3.5 py-2.5 text-xs font-medium text-destructive"
               >
                 {formError}
               </p>

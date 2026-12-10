@@ -334,7 +334,7 @@ export function TripBookingModal({
               </div>
             ) : (
               trip.people && (
-                <div className="flex items-center justify-between gap-3 rounded-xl border border-sage bg-sage-muted px-4 py-3.5">
+                <div className="flex items-center justify-between gap-3 rounded-xl border border-sage-border bg-sage-muted px-4 py-3.5">
                   <div className="flex flex-col">
                     <span className="text-xs font-semibold text-forest">
                       Seats to reserve
@@ -398,7 +398,7 @@ export function TripBookingModal({
             {submitError && (
               <p
                 role="alert"
-                className="rounded-xl border border-destructive/30 bg-destructive/5 px-3.5 py-2.5 text-xs font-medium text-destructive"
+                className="rounded-xl border border-destructive-border bg-destructive-soft px-3.5 py-2.5 text-xs font-medium text-destructive"
               >
                 {submitError}
               </p>
