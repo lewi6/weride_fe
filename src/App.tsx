@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react"
 import {
   AlertCircle,
+  ArrowDown,
   ArrowLeftRight,
   ArrowUpDown,
   BadgeCheck,
@@ -16,6 +17,7 @@ import {
   SlidersHorizontal,
   Users,
 } from "lucide-react"
+import { AnimatePresence, motion } from "motion/react"
 
 import youRideHorizontal from "@/assets/youride-horizontal.svg"
 import youRideIcon from "@/assets/youride-icon.svg"
@@ -36,6 +38,7 @@ import {
 import { Separator } from "@/components/ui/separator"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { DriverOnboarding } from "@/components/you-ride/DriverOnboarding"
+import { JourneyShowcase } from "@/components/you-ride/JourneyShowcase"
 import { PostRideForm } from "@/components/you-ride/PostRideForm"
 import { TripBookingModal } from "@/components/you-ride/TripBookingModal"
 import { TripCard } from "@/components/you-ride/TripCard"
@@ -49,6 +52,7 @@ import {
   type TripMode,
 } from "@/data/trips"
 import { useDriverQuery, useTripsQuery } from "@/hooks/useYouRideQueries"
+import { YOURIDE_EASE, YOURIDE_SPRING } from "@/lib/motion"
 import { cn } from "@/lib/utils"
 
 type AppView = "find" | "post" | "driver"
@@ -240,71 +244,101 @@ export function App() {
               </div>
             </button>
 
-            {/* Primary Navigation (Deep Petrol Brand Anchor Chrome) */}
+            {/* Primary Navigation (Deep Petrol Brand Anchor Chrome + Magnetic Active Pill) */}
             <nav
               aria-label="Primary navigation"
               className="flex flex-wrap items-center gap-1.5"
             >
               <Button
                 type="button"
-                variant={view === "find" ? "default" : "ghost"}
+                variant="ghost"
                 size="sm"
                 onClick={() => setView("find")}
                 aria-current={view === "find" ? "page" : undefined}
                 className={cn(
-                  "yr-btn h-9 rounded-xl px-3.5 text-xs font-semibold",
+                  "yr-btn relative h-9 overflow-hidden rounded-xl px-3.5 text-xs font-semibold",
                   view === "find"
-                    ? "bg-brand-anchor text-on-brand-anchor hover:bg-brand-anchor/90"
+                    ? "text-on-brand-anchor hover:bg-transparent hover:text-on-brand-anchor"
                     : "text-muted-text hover:bg-cream hover:text-ink"
                 )}
               >
-                <Search data-icon="inline-start" />
-                Find a trip
+                {view === "find" && (
+                  <motion.span
+                    layoutId="nav-active-pill"
+                    transition={YOURIDE_SPRING}
+                    className="absolute inset-0 rounded-xl bg-brand-anchor"
+                    aria-hidden="true"
+                  />
+                )}
+                <span className="relative z-10 inline-flex items-center gap-1.5">
+                  <Search className="size-3.5" />
+                  Find a trip
+                </span>
               </Button>
 
               <Button
                 type="button"
-                variant={view === "post" ? "default" : "ghost"}
+                variant="ghost"
                 size="sm"
                 onClick={() => setView("post")}
                 aria-current={view === "post" ? "page" : undefined}
                 className={cn(
-                  "yr-btn h-9 rounded-xl px-3.5 text-xs font-semibold",
+                  "yr-btn relative h-9 overflow-hidden rounded-xl px-3.5 text-xs font-semibold",
                   view === "post"
-                    ? "bg-brand-anchor text-on-brand-anchor hover:bg-brand-anchor/90"
+                    ? "text-on-brand-anchor hover:bg-transparent hover:text-on-brand-anchor"
                     : "text-muted-text hover:bg-cream hover:text-ink"
                 )}
               >
-                <PlusCircle data-icon="inline-start" />
-                Post a ride
+                {view === "post" && (
+                  <motion.span
+                    layoutId="nav-active-pill"
+                    transition={YOURIDE_SPRING}
+                    className="absolute inset-0 rounded-xl bg-brand-anchor"
+                    aria-hidden="true"
+                  />
+                )}
+                <span className="relative z-10 inline-flex items-center gap-1.5">
+                  <PlusCircle className="size-3.5" />
+                  Post a ride
+                </span>
               </Button>
 
               <Button
                 type="button"
-                variant={view === "driver" ? "default" : "outline"}
+                variant={view === "driver" ? "ghost" : "outline"}
                 size="sm"
                 onClick={() => setView("driver")}
                 aria-current={view === "driver" ? "page" : undefined}
                 className={cn(
-                  "yr-btn h-9 rounded-xl px-3.5 text-xs font-semibold",
+                  "yr-btn relative h-9 overflow-hidden rounded-xl px-3.5 text-xs font-semibold",
                   view === "driver"
-                    ? "bg-brand-anchor text-on-brand-anchor hover:bg-brand-anchor/90"
+                    ? "border border-transparent text-on-brand-anchor hover:bg-transparent hover:text-on-brand-anchor"
                     : driverProfile
                       ? "border-sage-border bg-sage-muted text-forest hover:bg-sage"
                       : "border-border bg-card text-ink hover:border-border-strong hover:bg-sage-muted hover:text-forest"
                 )}
               >
-                {driverProfile ? (
-                  <>
-                    <BadgeCheck data-icon="inline-start" />
-                    {driverProfile.displayName} · Driver
-                  </>
-                ) : (
-                  <>
-                    <Car data-icon="inline-start" />
-                    Become a driver
-                  </>
+                {view === "driver" && (
+                  <motion.span
+                    layoutId="nav-active-pill"
+                    transition={YOURIDE_SPRING}
+                    className="absolute inset-0 rounded-xl bg-brand-anchor"
+                    aria-hidden="true"
+                  />
                 )}
+                <span className="relative z-10 inline-flex items-center gap-1.5">
+                  {driverProfile ? (
+                    <>
+                      <BadgeCheck className="size-3.5" />
+                      {driverProfile.displayName} · Driver
+                    </>
+                  ) : (
+                    <>
+                      <Car className="size-3.5" />
+                      Become a driver
+                    </>
+                  )}
+                </span>
               </Button>
             </nav>
           </div>
@@ -524,34 +558,44 @@ export function App() {
                 </Select>
               </div>
 
-              {/* Quick Popular Corridor Pills */}
-              <div className="flex flex-wrap items-center gap-1.5 pb-1">
-                <span className="mr-1 text-xs font-medium text-muted-text">
-                  Popular:
-                </span>
-                {POPULAR_ROUTES.map((route) => {
-                  const active =
-                    fromCity === route.from && toCity === route.to
-                  return (
-                    <button
-                      key={route.label}
-                      type="button"
-                      onClick={() => {
-                        setFromCity(route.from)
-                        setToCity(route.to)
-                      }}
-                      aria-pressed={active}
-                      className={cn(
-                        "h-7 rounded-full border px-3 text-xs font-medium transition-colors",
-                        active
-                          ? "border-sage-border bg-sage text-forest"
-                          : "border-border bg-cream text-muted-text hover:border-border-strong hover:text-ink"
-                      )}
-                    >
-                      {route.label}
-                    </button>
-                  )
-                })}
+              {/* Quick Popular Corridor Pills + How It Works Jump */}
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-1">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="mr-1 text-xs font-medium text-muted-text">
+                    Popular:
+                  </span>
+                  {POPULAR_ROUTES.map((route) => {
+                    const active =
+                      fromCity === route.from && toCity === route.to
+                    return (
+                      <button
+                        key={route.label}
+                        type="button"
+                        onClick={() => {
+                          setFromCity(route.from)
+                          setToCity(route.to)
+                        }}
+                        aria-pressed={active}
+                        className={cn(
+                          "h-7 cursor-pointer rounded-full border px-3 text-xs font-medium transition-colors",
+                          active
+                            ? "border-sage-border bg-sage text-forest"
+                            : "border-border bg-cream text-muted-text hover:border-border-strong hover:text-ink"
+                        )}
+                      >
+                        {route.label}
+                      </button>
+                    )
+                  })}
+                </div>
+
+                <a
+                  href="#how-it-works"
+                  className="inline-flex h-7 items-center gap-1.5 rounded-full border border-border bg-card px-3 text-xs font-semibold text-ink-secondary transition-colors hover:border-border-strong hover:bg-cream hover:text-ink"
+                >
+                  <span>See how it works</span>
+                  <ArrowDown className="size-3 text-forest" />
+                </a>
               </div>
             </>
           )}
@@ -560,25 +604,48 @@ export function App() {
 
       {/* Main Active View */}
       <div id="main-content" className="flex-1">
-        {view === "driver" && (
-          <DriverOnboarding
-            existingDriver={driverProfile}
-            onComplete={handleSaveDriverProfile}
-            onGoToPostRide={() => setView("post")}
-          />
-        )}
+        <AnimatePresence mode="wait">
+          {view === "driver" && (
+            <motion.div
+              key="driver-view"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.22, ease: YOURIDE_EASE }}
+            >
+              <DriverOnboarding
+                existingDriver={driverProfile}
+                onComplete={handleSaveDriverProfile}
+                onGoToPostRide={() => setView("post")}
+              />
+            </motion.div>
+          )}
 
-        {view === "post" && (
-          <PostRideForm
-            driver={driverProfile}
-            onGoToOnboarding={() => setView("driver")}
-            onPublishTrip={handlePublishTrip}
-            onViewPublishedInFeed={handleViewPublishedInFeed}
-          />
-        )}
+          {view === "post" && (
+            <motion.div
+              key="post-view"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.22, ease: YOURIDE_EASE }}
+            >
+              <PostRideForm
+                driver={driverProfile}
+                onGoToOnboarding={() => setView("driver")}
+                onPublishTrip={handlePublishTrip}
+                onViewPublishedInFeed={handleViewPublishedInFeed}
+              />
+            </motion.div>
+          )}
 
-        {view === "find" && (
-          <>
+          {view === "find" && (
+            <motion.div
+              key="find-view"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.18, ease: YOURIDE_EASE }}
+            >
             {/* Sticky Travel Mode & Sort Control Bar */}
             <div className="sticky top-0 z-20 border-b border-border bg-cream/92 backdrop-blur-md">
               <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
@@ -598,27 +665,57 @@ export function App() {
                   <TabsList className="flex h-11 w-full rounded-xl bg-card p-1 ring-1 ring-border sm:inline-flex sm:h-10 sm:w-auto">
                     <TabsTrigger
                       value="both"
-                      className="h-9 flex-1 gap-1.5 rounded-lg px-2.5 text-xs font-semibold text-muted-text hover:text-ink data-active:bg-brand-anchor data-active:text-on-brand-anchor! data-active:shadow-xs data-active:hover:text-on-brand-anchor! sm:h-8 sm:flex-initial sm:px-3.5"
+                      className="relative h-9 flex-1 overflow-hidden rounded-lg px-2.5 text-xs font-semibold text-muted-text hover:text-ink data-active:bg-transparent data-active:text-on-brand-anchor! data-active:shadow-none data-active:hover:text-on-brand-anchor! sm:h-8 sm:flex-initial sm:px-3.5"
                     >
-                      <Layers className="hidden size-3.5 sm:block" />
-                      <span className="sm:hidden">Both</span>
-                      <span className="hidden sm:inline">
-                        Both (Seats + Goods)
+                      {mode === "both" && (
+                        <motion.span
+                          layoutId="mode-active-pill"
+                          transition={YOURIDE_SPRING}
+                          className="absolute inset-0 rounded-lg bg-brand-anchor shadow-xs"
+                          aria-hidden="true"
+                        />
+                      )}
+                      <span className="relative z-10 inline-flex items-center gap-1.5">
+                        <Layers className="hidden size-3.5 sm:block" />
+                        <span className="sm:hidden">Both</span>
+                        <span className="hidden sm:inline">
+                          Both (Seats + Goods)
+                        </span>
                       </span>
                     </TabsTrigger>
                     <TabsTrigger
                       value="people"
-                      className="h-9 flex-1 gap-1.5 rounded-lg px-2.5 text-xs font-semibold text-muted-text hover:text-ink data-active:bg-forest data-active:text-primary-foreground! data-active:shadow-xs data-active:hover:text-primary-foreground! sm:h-8 sm:flex-initial sm:px-3.5"
+                      className="relative h-9 flex-1 overflow-hidden rounded-lg px-2.5 text-xs font-semibold text-muted-text hover:text-ink data-active:bg-transparent data-active:text-primary-foreground! data-active:shadow-none data-active:hover:text-primary-foreground! sm:h-8 sm:flex-initial sm:px-3.5"
                     >
-                      <Users className="hidden size-3.5 sm:block" />
-                      <span>People Only</span>
+                      {mode === "people" && (
+                        <motion.span
+                          layoutId="mode-active-pill"
+                          transition={YOURIDE_SPRING}
+                          className="absolute inset-0 rounded-lg bg-forest shadow-xs"
+                          aria-hidden="true"
+                        />
+                      )}
+                      <span className="relative z-10 inline-flex items-center gap-1.5">
+                        <Users className="hidden size-3.5 sm:block" />
+                        <span>People Only</span>
+                      </span>
                     </TabsTrigger>
                     <TabsTrigger
                       value="goods"
-                      className="h-9 flex-1 gap-1.5 rounded-lg px-2.5 text-xs font-semibold text-muted-text hover:text-ink data-active:bg-terracotta data-active:text-goods-foreground! data-active:shadow-xs data-active:hover:text-goods-foreground! sm:h-8 sm:flex-initial sm:px-3.5"
+                      className="relative h-9 flex-1 overflow-hidden rounded-lg px-2.5 text-xs font-semibold text-muted-text hover:text-ink data-active:bg-transparent data-active:text-goods-foreground! data-active:shadow-none data-active:hover:text-goods-foreground! sm:h-8 sm:flex-initial sm:px-3.5"
                     >
-                      <Package className="hidden size-3.5 sm:block" />
-                      <span>Goods Only</span>
+                      {mode === "goods" && (
+                        <motion.span
+                          layoutId="mode-active-pill"
+                          transition={YOURIDE_SPRING}
+                          className="absolute inset-0 rounded-lg bg-terracotta shadow-xs"
+                          aria-hidden="true"
+                        />
+                      )}
+                      <span className="relative z-10 inline-flex items-center gap-1.5">
+                        <Package className="hidden size-3.5 sm:block" />
+                        <span>Goods Only</span>
+                      </span>
                     </TabsTrigger>
                   </TabsList>
                 </Tabs>
@@ -891,10 +988,21 @@ export function App() {
                         tripsQuery.isPlaceholderData && "opacity-70"
                       )}
                     >
-                      {filteredTrips.map((trip) => {
+                      {filteredTrips.map((trip, index) => {
                         const isJustPosted = trip.id === newlyPostedTripId
                         return (
-                          <div key={trip.id} className="flex flex-col gap-1.5">
+                          <motion.div
+                            key={trip.id}
+                            layout="position"
+                            initial={{ opacity: 0, y: 12 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{
+                              duration: 0.24,
+                              delay: Math.min(index * 0.04, 0.2),
+                              ease: YOURIDE_EASE,
+                            }}
+                            className="flex flex-col gap-1.5"
+                          >
                             {isJustPosted && (
                               <div className="flex items-center gap-1.5 px-1">
                                 <Badge className="h-5 rounded-full bg-brand-anchor px-2.5 text-xs font-semibold tracking-wider text-on-brand-anchor uppercase">
@@ -917,7 +1025,7 @@ export function App() {
                                 })
                               }
                             />
-                          </div>
+                          </motion.div>
                         )
                       })}
                     </div>
@@ -962,8 +1070,24 @@ export function App() {
                 </section>
               </div>
             </main>
-          </>
-        )}
+
+            {/* Fruitful-Inspired Scroll-Driven User Journey */}
+            <JourneyShowcase
+              onJumpToSearch={() =>
+                window.scrollTo({ top: 0, behavior: "smooth" })
+              }
+              onGoToPostRide={() => {
+                setView("post")
+                window.scrollTo({ top: 0, behavior: "smooth" })
+              }}
+              onGoToDriverOnboarding={() => {
+                setView("driver")
+                window.scrollTo({ top: 0, behavior: "smooth" })
+              }}
+            />
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
 
       {/* Brand Footer */}
