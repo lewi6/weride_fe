@@ -18,6 +18,7 @@ import {
   Users,
   Wallet,
 } from "lucide-react"
+import { AnimatePresence, motion } from "motion/react"
 
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
@@ -44,6 +45,7 @@ import {
   type TripMode,
 } from "@/data/trips"
 import { useSaveDriverMutation } from "@/hooks/useYouRideQueries"
+import { YOURIDE_EASE, YOURIDE_SPRING } from "@/lib/motion"
 import { cn } from "@/lib/utils"
 
 interface DriverOnboardingProps {
@@ -76,6 +78,7 @@ export function DriverOnboarding({
   onGoToPostRide,
 }: DriverOnboardingProps) {
   const [step, setStep] = useState<1 | 2 | 3>(1)
+  const [stepDirection, setStepDirection] = useState<1 | -1>(1)
   const [isCreated, setIsCreated] = useState<boolean>(existingDriver !== null)
 
   // Step 1: Identity & Verification
@@ -156,6 +159,7 @@ export function DriverOnboarding({
         setStepError("Enter a valid Rwanda mobile number for MoMo & rider updates.")
         return
       }
+      setStepDirection(1)
       setStep(2)
       return
     }
@@ -168,6 +172,7 @@ export function DriverOnboarding({
         setStepError("Enter your vehicle plate number.")
         return
       }
+      setStepDirection(1)
       setStep(3)
     }
   }
@@ -355,6 +360,7 @@ export function DriverOnboarding({
                     type="button"
                     onClick={() => {
                       if (item.id < step) {
+                        setStepDirection(-1)
                         setStep(item.id)
                         setStepError(null)
                       }
@@ -391,12 +397,31 @@ export function DriverOnboarding({
                 )
               })}
             </nav>
+            <div
+              aria-hidden="true"
+              className="mt-3 h-1 w-full overflow-hidden rounded-full bg-cream"
+            >
+              <motion.div
+                className="h-full rounded-full bg-forest"
+                initial={false}
+                animate={{ width: `${(step / 3) * 100}%` }}
+                transition={YOURIDE_SPRING}
+              />
+            </div>
           </CardHeader>
 
-          <CardContent className="flex flex-col gap-5 p-5 sm:p-6">
+          <CardContent className="flex flex-col gap-5 overflow-hidden p-5 sm:p-6">
+            <AnimatePresence mode="wait" initial={false}>
             {/* Step 1: Identity & Documents */}
             {step === 1 && (
-              <div className="flex flex-col gap-5">
+              <motion.div
+                key="onboarding-step-1"
+                initial={{ opacity: 0, x: stepDirection * 18 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: stepDirection * -18 }}
+                transition={{ duration: 0.22, ease: YOURIDE_EASE }}
+                className="flex flex-col gap-5"
+              >
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div className="flex flex-col gap-1.5">
                     <Label htmlFor="driver-name" className="text-xs font-semibold text-ink">
@@ -578,12 +603,19 @@ export function DriverOnboarding({
                     </div>
                   </div>
                 </div>
-              </div>
+              </motion.div>
             )}
 
             {/* Step 2: Vehicle & Carrying Capacity */}
             {step === 2 && (
-              <div className="flex flex-col gap-5">
+              <motion.div
+                key="onboarding-step-2"
+                initial={{ opacity: 0, x: stepDirection * 18 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: stepDirection * -18 }}
+                transition={{ duration: 0.22, ease: YOURIDE_EASE }}
+                className="flex flex-col gap-5"
+              >
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                   <div className="flex flex-col gap-1.5 sm:col-span-2">
                     <Label htmlFor="vehicle-model" className="text-xs font-semibold text-ink">
@@ -819,12 +851,19 @@ export function DriverOnboarding({
                     </div>
                   </div>
                 )}
-              </div>
+              </motion.div>
             )}
 
             {/* Step 3: MoMo Payout & Final Review */}
             {step === 3 && (
-              <div className="flex flex-col gap-5">
+              <motion.div
+                key="onboarding-step-3"
+                initial={{ opacity: 0, x: stepDirection * 18 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: stepDirection * -18 }}
+                transition={{ duration: 0.22, ease: YOURIDE_EASE }}
+                className="flex flex-col gap-5"
+              >
                 <div className="flex flex-col gap-2.5">
                   <span className="text-xs font-semibold text-ink">
                     Where should rider &amp; parcel payouts go?
@@ -906,8 +945,9 @@ export function DriverOnboarding({
                     </span>
                   </div>
                 </div>
-              </div>
+              </motion.div>
             )}
+            </AnimatePresence>
 
             {stepError && (
               <p
@@ -927,6 +967,7 @@ export function DriverOnboarding({
                   type="button"
                   variant="outline"
                   onClick={() => {
+                    setStepDirection(-1)
                     setStep((s) => (s === 3 ? 2 : 1))
                     setStepError(null)
                   }}
