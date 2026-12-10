@@ -34,7 +34,7 @@ export interface TripCardProps {
 
 /**
  * YouRide Primary TripCard — Option 1 (Classic Timeline)
- * Locked to the Emerald + Amber palette with dynamic People / Goods adaptation.
+ * Three-role DESIGN.md tokens: Deep Petrol chrome, Lake Kivu Teal seats, Burnt Tangerine parcels.
  */
 export function TripCard({
   trip,
@@ -196,7 +196,7 @@ export function TripCard({
               <Badge
                 key={item}
                 variant="outline"
-                className="h-5 rounded-md border-terracotta-border/90 bg-card px-2 text-xs font-normal text-ink"
+                className="h-5 rounded-md border-terracotta-border bg-card px-2 text-xs font-normal text-ink"
               >
                 {item}
               </Badge>

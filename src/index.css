@@ -8,21 +8,33 @@
 @theme inline {
   --font-heading: 'Plus Jakarta Sans', 'Geist Variable', system-ui, sans-serif;
   --font-sans: 'DM Sans', 'Geist Variable', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
-  /* YouRide Emerald Brand Tokens */
+  /* YouRide Three-Role Brand Tokens (DESIGN.md v1.0) */
+  --color-brand-anchor: var(--brand-anchor);
+  --color-on-brand-anchor: var(--on-brand-anchor);
+
   --color-forest: var(--forest);
   --color-forest-hover: var(--forest-hover);
   --color-sage: var(--sage);
   --color-sage-muted: var(--sage-muted);
-  --color-cream: var(--cream);
+  --color-sage-border: var(--sage-border);
+
   --color-terracotta: var(--terracotta);
   --color-terracotta-hover: var(--terracotta-hover);
   --color-goods-foreground: var(--goods-foreground);
   --color-terracotta-soft: var(--terracotta-soft);
   --color-terracotta-tint: var(--terracotta-tint);
   --color-terracotta-border: var(--terracotta-border);
+
+  --color-cream: var(--cream);
+  --color-border-strong: var(--border-strong);
   --color-ink: var(--ink);
+  --color-ink-secondary: var(--ink-secondary);
   --color-muted-text: var(--muted-text);
+
+  --color-destructive-soft: var(--destructive-soft);
+  --color-destructive-border: var(--destructive-border);
 
   /* shadcn Semantic Tokens */
   --color-sidebar-ring: var(--sidebar-ring);
@@ -69,53 +81,68 @@
 :root {
   color-scheme: light;
 
-  /* YouRide Emerald + Amber Palette */
-  --forest: #047857;
-  --forest-hover: #065f46;
-  --sage: #d1fae5;
-  --sage-muted: #ecfdf5;
-  --cream: #f6f7f8;
-  --terracotta: #b45309;
-  --terracotta-hover: #92400e;
-  --goods-foreground: #ffffff;
-  --terracotta-soft: #fef3c7;
-  --terracotta-tint: #fffbeb;
-  --terracotta-border: #fde68a;
-  --ink: #111315;
-  --muted-text: #5c6470;
-  --card-hover-shadow: 0 10px 24px -12px rgb(17 19 21 / 0.1);
+  /* Brand Anchor & Navigation Chrome (Deep Petrol) */
+  --brand-anchor: #0F3D4C;
+  --on-brand-anchor: #ffffff;
 
-  /* Motion Tokens (tasteskill 2.5.1) */
+  /* Passenger Track (Lake Kivu Teal) */
+  --forest: #0F766E;
+  --forest-hover: #115E59;
+  --sage: #CCFBF1;
+  --sage-muted: #F0FDFA;
+  --sage-border: #99F6E4;
+
+  /* Parcel & Cargo Track (Burnt Tangerine) */
+  --terracotta: #C2410C;
+  --terracotta-hover: #9A3412;
+  --goods-foreground: #ffffff;
+  --terracotta-soft: #FFEDE8;
+  --terracotta-tint: #FFF7F5;
+  --terracotta-border: #FDBA74;
+
+  /* Neutrals & Mist Surfaces */
+  --cream: #F5F9FA;
+  --card: #ffffff;
+  --muted: #E9F1F3;
+  --border: #D8E6EA;
+  --border-strong: #B5CED5;
+  --ink: #0F3D4C;
+  --ink-secondary: #234E5C;
+  --muted-text: #475569;
+  --primary-foreground: #ffffff;
+
+  /* Destructive & Elevation */
+  --destructive: #dc2626;
+  --destructive-soft: #ffedea;
+  --destructive-border: #ffd7d3;
+  --card-hover-shadow: 0 10px 24px -12px rgb(15 61 76 / 0.1);
+
+  /* Motion Tokens (DESIGN.md) */
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --m-in: 150ms;
   --m-out: 120ms;
   --m-press: 90ms;
 
-  /* Mapped shadcn Tokens */
+  /* Mapped shadcn Semantic Tokens */
   --background: var(--cream);
   --foreground: var(--ink);
-  --card: #ffffff;
   --card-foreground: var(--ink);
-  --popover: #ffffff;
+  --popover: var(--card);
   --popover-foreground: var(--ink);
   --primary: var(--forest);
-  --primary-foreground: #ffffff;
   --secondary: var(--sage);
   --secondary-foreground: var(--forest);
-  --muted: #eceef1;
   --muted-foreground: var(--muted-text);
   --accent: var(--sage);
   --accent-foreground: var(--forest);
-  --destructive: #dc2626;
-  --border: #e4e7ec;
-  --input: #e4e7ec;
+  --input: var(--border);
   --ring: var(--forest);
 
-  --chart-1: var(--forest);
-  --chart-2: var(--terracotta);
-  --chart-3: #10b981;
-  --chart-4: #f59e0b;
-  --chart-5: var(--muted-text);
+  --chart-1: #0F766E;
+  --chart-2: #C2410C;
+  --chart-3: #14B8A6;
+  --chart-4: #F97316;
+  --chart-5: #475569;
 
   --radius: 0.75rem;
 
@@ -154,7 +181,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Fine-pointer micro-interactions (tasteskill House Rule 5) */
+/* Fine-pointer micro-interactions (DESIGN.md Section 6) */
 .yr-card {
   transition:
     transform var(--m-out) var(--ease),
