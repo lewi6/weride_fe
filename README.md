@@ -1,4 +1,4 @@
-# YouRide (`weRide`)
+# YouRide (`weride_fe`)
 
 YouRide is a Rwanda intercity carpooling and parcel-delivery web application connecting drivers with passengers and parcel senders across corridors like Kigali ↔ Musanze, Huye, Rubavu, and Rwamagana.
 
