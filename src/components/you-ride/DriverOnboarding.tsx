@@ -277,7 +277,10 @@ export function DriverOnboarding({
                   {existingDriver.vehicle}
                 </span>
                 <span className="text-xs text-muted-text">
-                  {existingDriver.plateNumber} · {existingDriver.vehicleColor}
+                  <span className="font-mono font-medium text-ink-secondary">
+                    {existingDriver.plateNumber}
+                  </span>{" "}
+                  · {existingDriver.vehicleColor}
                 </span>
               </div>
 
@@ -360,9 +363,9 @@ export function DriverOnboarding({
                     className={cn(
                       "flex items-center gap-2 rounded-xl border px-3 py-2.5 text-left transition-colors",
                       isCurrent
-                        ? "border-forest bg-sage-muted text-forest"
+                        ? "border-sage-border bg-sage-muted text-forest"
                         : isDone
-                          ? "cursor-pointer border-border bg-cream text-ink hover:border-forest/40"
+                          ? "cursor-pointer border-border bg-cream text-ink hover:border-border-strong"
                           : "cursor-not-allowed border-border bg-card text-muted-text opacity-65"
                     )}
                   >
@@ -446,7 +449,7 @@ export function DriverOnboarding({
                       className="min-w-48 rounded-xl border border-border bg-card p-1 shadow-lg ring-0"
                     >
                       <SelectGroup>
-                        <SelectLabel className="px-2.5 py-1.5 text-[11px] font-semibold text-muted-text uppercase">
+                        <SelectLabel className="px-2.5 py-1.5 text-xs font-semibold tracking-wider text-muted-text uppercase">
                           Base city
                         </SelectLabel>
                         {RWANDA_CITIES.map((city) => (
@@ -602,8 +605,8 @@ export function DriverOnboarding({
                           className={cn(
                             "h-6 rounded-full border px-2.5 text-xs font-medium transition-colors",
                             vehicle === preset
-                              ? "border-forest/30 bg-sage text-forest"
-                              : "border-border bg-cream text-muted-text hover:text-ink"
+                              ? "border-sage-border bg-sage text-forest"
+                              : "border-border bg-cream text-muted-text hover:border-border-strong hover:text-ink"
                           )}
                         >
                           {preset}
@@ -675,9 +678,11 @@ export function DriverOnboarding({
                             "flex items-center gap-2.5 rounded-xl border p-3 text-left transition-colors",
                             active
                               ? opt.id === "goods"
-                                ? "border-terracotta bg-terracotta-tint text-terracotta"
-                                : "border-forest bg-sage-muted text-forest"
-                              : "border-border bg-card text-ink hover:border-ink/25"
+                                ? "border-terracotta-border bg-terracotta-tint text-terracotta"
+                                : opt.id === "both"
+                                  ? "border-brand-anchor bg-cream text-brand-anchor"
+                                  : "border-sage-border bg-sage-muted text-forest"
+                              : "border-border bg-card text-ink hover:border-border-strong"
                           )}
                         >
                           <Icon className="size-4 shrink-0" />
@@ -685,7 +690,7 @@ export function DriverOnboarding({
                             <span className="text-xs font-semibold">
                               {opt.label}
                             </span>
-                            <span className="text-[11px] text-muted-text">
+                            <span className="text-xs text-muted-text">
                               {opt.hint}
                             </span>
                           </div>
@@ -698,7 +703,7 @@ export function DriverOnboarding({
                 {/* Default Capacities */}
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   {carryMode !== "goods" && (
-                    <div className="flex items-center justify-between rounded-xl border border-sage bg-sage-muted px-4 py-3">
+                    <div className="flex items-center justify-between rounded-xl border border-sage-border bg-sage-muted px-4 py-3">
                       <div className="flex flex-col">
                         <span className="text-xs font-semibold text-forest">
                           Default seats
@@ -832,8 +837,8 @@ export function DriverOnboarding({
                       className={cn(
                         "flex items-center gap-3 rounded-xl border p-4 text-left transition-colors",
                         payoutMethod === "mtn-momo"
-                          ? "border-forest bg-sage-muted"
-                          : "border-border bg-card hover:border-ink/25"
+                          ? "border-sage-border bg-sage-muted"
+                          : "border-border bg-card hover:border-border-strong"
                       )}
                     >
                       <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-terracotta-soft text-terracotta">
@@ -856,8 +861,8 @@ export function DriverOnboarding({
                       className={cn(
                         "flex items-center gap-3 rounded-xl border p-4 text-left transition-colors",
                         payoutMethod === "airtel-money"
-                          ? "border-forest bg-sage-muted"
-                          : "border-border bg-card hover:border-ink/25"
+                          ? "border-sage-border bg-sage-muted"
+                          : "border-border bg-card hover:border-border-strong"
                       )}
                     >
                       <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-cream text-ink">
@@ -888,7 +893,10 @@ export function DriverOnboarding({
                     </span>
                     <span className="text-muted-text">Vehicle</span>
                     <span className="font-semibold text-ink">
-                      {vehicle} · {plateNumber.toUpperCase()}
+                      {vehicle} ·{" "}
+                      <span className="font-mono">
+                        {plateNumber.toUpperCase()}
+                      </span>
                     </span>
                     <span className="text-muted-text">Verification</span>
                     <span className="font-semibold text-forest">
@@ -904,7 +912,7 @@ export function DriverOnboarding({
             {stepError && (
               <p
                 role="alert"
-                className="rounded-xl border border-destructive/30 bg-destructive/5 px-3.5 py-2.5 text-xs font-medium text-destructive"
+                className="rounded-xl border border-destructive-border bg-destructive-soft px-3.5 py-2.5 text-xs font-medium text-destructive"
               >
                 {stepError}
               </p>
@@ -969,7 +977,7 @@ export function DriverOnboarding({
             </span>
 
             <div className="flex items-center gap-3">
-              <Avatar className="size-12 border-2 border-sage">
+              <Avatar className="size-12 border-2 border-sage-border">
                 <AvatarFallback className="bg-forest font-heading text-sm font-bold text-primary-foreground">
                   {initials}
                 </AvatarFallback>

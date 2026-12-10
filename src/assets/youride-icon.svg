@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="YouRide App Icon">
+  <title>YouRide App Icon</title>
+  <path d="M 128 0 H 384 C 458.24 0, 512 53.76, 512 128 V 384 C 512 458.24, 458.24 512, 384 512 H 128 C 53.76 512, 0 458.24, 0 384 V 128 C 0 53.76, 53.76 0, 128 0 Z" fill="#0E3A47" />
+  <g fill="none" stroke="#FFFFFF" stroke-width="42" stroke-linecap="butt" stroke-linejoin="round">
+      <path d="M 78 350 L 120 350 C 170 350, 198 314, 224 252 C 250 190, 276 146, 332 146 C 378 146, 404 176, 404 210 C 404 244, 376 266, 334 266 L 310 266 Q 284 266, 284 292 L 284 371" />
+      <path d="M 103 177 C 122 211, 148 262, 188 262 C 204 262, 214 256, 226 246" />
+      <path d="M 340 258 L 399 317" />
+    </g>
+    <circle cx="86" cy="147" r="28" fill="#00AD8D" />
+    <circle cx="424" cy="342" r="28" fill="#C8460B" />
+</svg>

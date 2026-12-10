@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react"
 import {
+  AlertCircle,
   ArrowLeftRight,
   ArrowUpDown,
   BadgeCheck,
   Calendar,
   Car,
   Layers,
-  Loader2,
   MapPin,
   Package,
   PlusCircle,
@@ -17,6 +17,10 @@ import {
   Users,
 } from "lucide-react"
 
+import youRideHorizontal from "@/assets/youride-horizontal.svg"
+import youRideIcon from "@/assets/youride-icon.svg"
+import youRideAnimatedLogo from "@/assets/youride-logo-animated.svg"
+import youRideMark from "@/assets/youride-mark.svg"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
@@ -201,11 +205,11 @@ export function App() {
       : `${fromCity === "all" ? "Any city" : fromCity} → ${toCity === "all" ? "Any destination" : toCity}`
 
   return (
-    <div className="min-h-svh bg-cream text-ink">
+    <div className="flex min-h-svh flex-col bg-cream text-ink">
       {/* Keyboard Skip Link */}
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-forest focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-primary-foreground"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-brand-anchor focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-on-brand-anchor"
       >
         Skip to main content
       </a>
@@ -220,9 +224,12 @@ export function App() {
               onClick={() => setView("find")}
               className="flex cursor-pointer items-center gap-2.5 text-left"
             >
-              <span className="inline-flex size-8 items-center justify-center rounded-xl bg-forest font-heading text-xs font-extrabold tracking-tight text-primary-foreground">
-                YR
-              </span>
+              <img
+                src={youRideIcon}
+                alt=""
+                aria-hidden="true"
+                className="size-9 shrink-0 rounded-xl"
+              />
               <div className="flex flex-col">
                 <span className="font-heading text-base leading-none font-bold tracking-tight text-ink">
                   YouRide
@@ -233,7 +240,7 @@ export function App() {
               </div>
             </button>
 
-            {/* Primary Navigation */}
+            {/* Primary Navigation (Deep Petrol Brand Anchor Chrome) */}
             <nav
               aria-label="Primary navigation"
               className="flex flex-wrap items-center gap-1.5"
@@ -245,9 +252,9 @@ export function App() {
                 onClick={() => setView("find")}
                 aria-current={view === "find" ? "page" : undefined}
                 className={cn(
-                  "h-9 rounded-xl px-3.5 text-xs font-semibold",
+                  "yr-btn h-9 rounded-xl px-3.5 text-xs font-semibold",
                   view === "find"
-                    ? "bg-forest text-primary-foreground hover:bg-forest-hover"
+                    ? "bg-brand-anchor text-on-brand-anchor hover:bg-brand-anchor/90"
                     : "text-muted-text hover:bg-cream hover:text-ink"
                 )}
               >
@@ -262,9 +269,9 @@ export function App() {
                 onClick={() => setView("post")}
                 aria-current={view === "post" ? "page" : undefined}
                 className={cn(
-                  "h-9 rounded-xl px-3.5 text-xs font-semibold",
+                  "yr-btn h-9 rounded-xl px-3.5 text-xs font-semibold",
                   view === "post"
-                    ? "bg-forest text-primary-foreground hover:bg-forest-hover"
+                    ? "bg-brand-anchor text-on-brand-anchor hover:bg-brand-anchor/90"
                     : "text-muted-text hover:bg-cream hover:text-ink"
                 )}
               >
@@ -279,12 +286,12 @@ export function App() {
                 onClick={() => setView("driver")}
                 aria-current={view === "driver" ? "page" : undefined}
                 className={cn(
-                  "h-9 rounded-xl px-3.5 text-xs font-semibold",
+                  "yr-btn h-9 rounded-xl px-3.5 text-xs font-semibold",
                   view === "driver"
-                    ? "bg-forest text-primary-foreground hover:bg-forest-hover"
+                    ? "bg-brand-anchor text-on-brand-anchor hover:bg-brand-anchor/90"
                     : driverProfile
-                      ? "border-forest/30 bg-sage-muted text-forest hover:bg-sage"
-                      : "border-border bg-card text-ink hover:border-forest/40 hover:bg-sage-muted hover:text-forest"
+                      ? "border-sage-border bg-sage-muted text-forest hover:bg-sage"
+                      : "border-border bg-card text-ink hover:border-border-strong hover:bg-sage-muted hover:text-forest"
                 )}
               >
                 {driverProfile ? (
@@ -316,12 +323,12 @@ export function App() {
                 >
                   <SelectTrigger
                     aria-label="Departure city"
-                    className="h-auto! min-h-14 w-full cursor-pointer rounded-xl border border-border bg-card px-3.5 py-2.5 shadow-none transition-colors hover:border-ink/25 data-popup-open:border-forest data-popup-open:ring-2 data-popup-open:ring-forest/15"
+                    className="h-auto! min-h-14 w-full cursor-pointer rounded-xl border border-border bg-card px-3.5 py-2.5 shadow-none transition-colors hover:border-border-strong data-popup-open:border-forest data-popup-open:ring-2 data-popup-open:ring-forest/15"
                   >
                     <div className="flex min-w-0 flex-1 items-center gap-2.5">
                       <MapPin className="size-4 shrink-0 text-forest" />
                       <div className="flex min-w-0 flex-1 flex-col items-start gap-0.5">
-                        <span className="text-[11px] leading-none font-semibold tracking-wider text-muted-text uppercase">
+                        <span className="text-xs leading-none font-semibold tracking-wider text-muted-text uppercase">
                           From
                         </span>
                         <SelectValue className="font-heading text-sm font-semibold text-ink" />
@@ -335,7 +342,7 @@ export function App() {
                     className="min-w-60 rounded-xl border border-border bg-card p-1 shadow-lg ring-0"
                   >
                     <SelectGroup>
-                      <SelectLabel className="px-2.5 py-1.5 text-[11px] font-semibold tracking-wider text-muted-text uppercase">
+                      <SelectLabel className="px-2.5 py-1.5 text-xs font-semibold tracking-wider text-muted-text uppercase">
                         Departure city
                       </SelectLabel>
                       <SelectItem
@@ -398,12 +405,12 @@ export function App() {
                 >
                   <SelectTrigger
                     aria-label="Destination city"
-                    className="h-auto! min-h-14 w-full cursor-pointer rounded-xl border border-border bg-card px-3.5 py-2.5 shadow-none transition-colors hover:border-ink/25 data-popup-open:border-terracotta data-popup-open:ring-2 data-popup-open:ring-terracotta/15"
+                    className="h-auto! min-h-14 w-full cursor-pointer rounded-xl border border-border bg-card px-3.5 py-2.5 shadow-none transition-colors hover:border-border-strong data-popup-open:border-terracotta data-popup-open:ring-2 data-popup-open:ring-terracotta/15"
                   >
                     <div className="flex min-w-0 flex-1 items-center gap-2.5">
                       <MapPin className="size-4 shrink-0 text-terracotta" />
                       <div className="flex min-w-0 flex-1 flex-col items-start gap-0.5">
-                        <span className="text-[11px] leading-none font-semibold tracking-wider text-muted-text uppercase">
+                        <span className="text-xs leading-none font-semibold tracking-wider text-muted-text uppercase">
                           To
                         </span>
                         <SelectValue className="font-heading text-sm font-semibold text-ink" />
@@ -417,7 +424,7 @@ export function App() {
                     className="min-w-60 rounded-xl border border-border bg-card p-1 shadow-lg ring-0"
                   >
                     <SelectGroup>
-                      <SelectLabel className="px-2.5 py-1.5 text-[11px] font-semibold tracking-wider text-muted-text uppercase">
+                      <SelectLabel className="px-2.5 py-1.5 text-xs font-semibold tracking-wider text-muted-text uppercase">
                         Destination city
                       </SelectLabel>
                       <SelectItem
@@ -472,12 +479,12 @@ export function App() {
                 >
                   <SelectTrigger
                     aria-label="Travel day"
-                    className="h-auto! min-h-14 w-full cursor-pointer rounded-xl border border-border bg-card px-3.5 py-2.5 shadow-none transition-colors hover:border-ink/25 data-popup-open:border-forest data-popup-open:ring-2 data-popup-open:ring-forest/15"
+                    className="h-auto! min-h-14 w-full cursor-pointer rounded-xl border border-border bg-card px-3.5 py-2.5 shadow-none transition-colors hover:border-border-strong data-popup-open:border-forest data-popup-open:ring-2 data-popup-open:ring-forest/15"
                   >
                     <div className="flex min-w-0 flex-1 items-center gap-2.5">
                       <Calendar className="size-4 shrink-0 text-muted-text" />
                       <div className="flex min-w-0 flex-1 flex-col items-start gap-0.5">
-                        <span className="text-[11px] leading-none font-semibold tracking-wider text-muted-text uppercase">
+                        <span className="text-xs leading-none font-semibold tracking-wider text-muted-text uppercase">
                           When
                         </span>
                         <SelectValue className="font-heading text-sm font-semibold text-ink" />
@@ -491,7 +498,7 @@ export function App() {
                     className="min-w-48 rounded-xl border border-border bg-card p-1 shadow-lg ring-0"
                   >
                     <SelectGroup>
-                      <SelectLabel className="px-2.5 py-1.5 text-[11px] font-semibold tracking-wider text-muted-text uppercase">
+                      <SelectLabel className="px-2.5 py-1.5 text-xs font-semibold tracking-wider text-muted-text uppercase">
                         Departure day
                       </SelectLabel>
                       <SelectItem
@@ -537,8 +544,8 @@ export function App() {
                       className={cn(
                         "h-7 rounded-full border px-3 text-xs font-medium transition-colors",
                         active
-                          ? "border-forest/30 bg-sage text-forest"
-                          : "border-border bg-cream text-muted-text hover:border-ink/25 hover:text-ink"
+                          ? "border-sage-border bg-sage text-forest"
+                          : "border-border bg-cream text-muted-text hover:border-border-strong hover:text-ink"
                       )}
                     >
                       {route.label}
@@ -552,7 +559,7 @@ export function App() {
       </header>
 
       {/* Main Active View */}
-      <div id="main-content">
+      <div id="main-content" className="flex-1">
         {view === "driver" && (
           <DriverOnboarding
             existingDriver={driverProfile}
@@ -591,7 +598,7 @@ export function App() {
                   <TabsList className="flex h-11 w-full rounded-xl bg-card p-1 ring-1 ring-border sm:inline-flex sm:h-10 sm:w-auto">
                     <TabsTrigger
                       value="both"
-                      className="h-9 flex-1 gap-1.5 rounded-lg px-2.5 text-xs font-semibold text-muted-text hover:text-ink data-active:bg-forest data-active:text-primary-foreground! data-active:shadow-xs data-active:hover:text-primary-foreground! sm:h-8 sm:flex-initial sm:px-3.5"
+                      className="h-9 flex-1 gap-1.5 rounded-lg px-2.5 text-xs font-semibold text-muted-text hover:text-ink data-active:bg-brand-anchor data-active:text-on-brand-anchor! data-active:shadow-xs data-active:hover:text-on-brand-anchor! sm:h-8 sm:flex-initial sm:px-3.5"
                     >
                       <Layers className="hidden size-3.5 sm:block" />
                       <span className="sm:hidden">Both</span>
@@ -638,7 +645,7 @@ export function App() {
                   >
                     <SelectTrigger
                       aria-label="Sort trips by"
-                      className="h-10! min-w-48 cursor-pointer rounded-xl border border-border bg-card px-3 text-xs font-semibold text-ink shadow-none transition-colors hover:border-ink/25 data-popup-open:border-forest data-popup-open:ring-2 data-popup-open:ring-forest/15 sm:h-9!"
+                      className="h-10! min-w-48 cursor-pointer rounded-xl border border-border bg-card px-3 text-xs font-semibold text-ink shadow-none transition-colors hover:border-border-strong data-popup-open:border-forest data-popup-open:ring-2 data-popup-open:ring-forest/15 sm:h-9!"
                     >
                       <div className="flex items-center gap-2">
                         <ArrowUpDown className="size-3.5 shrink-0 text-muted-text" />
@@ -652,7 +659,7 @@ export function App() {
                       className="min-w-52 rounded-xl border border-border bg-card p-1 shadow-lg ring-0"
                     >
                       <SelectGroup>
-                        <SelectLabel className="px-2.5 py-1.5 text-[11px] font-semibold tracking-wider text-muted-text uppercase">
+                        <SelectLabel className="px-2.5 py-1.5 text-xs font-semibold tracking-wider text-muted-text uppercase">
                           Sort results
                         </SelectLabel>
                         <SelectItem
@@ -758,7 +765,7 @@ export function App() {
                     <>
                       <Separator />
                       <div className="flex flex-col gap-2.5">
-                        <span className="text-xs font-semibold text-ink">
+                        <span className="text-xs font-semibold text-ink-secondary">
                           Minimum seats needed
                         </span>
                         <div className="grid grid-cols-4 gap-1.5">
@@ -773,8 +780,8 @@ export function App() {
                                 className={cn(
                                   "h-9 rounded-lg border text-xs font-semibold transition-colors",
                                   active
-                                    ? "border-forest bg-sage text-forest"
-                                    : "border-border bg-cream text-muted-text hover:text-ink"
+                                    ? "border-sage-border bg-sage text-forest"
+                                    : "border-border bg-cream text-muted-text hover:border-border-strong hover:text-ink"
                                 )}
                               >
                                 {count}+
@@ -791,7 +798,7 @@ export function App() {
                     <>
                       <Separator />
                       <div className="flex flex-col gap-2.5">
-                        <span className="text-xs font-semibold text-ink">
+                        <span className="text-xs font-semibold text-ink-secondary">
                           Parcel types accepted
                         </span>
                         <div className="flex flex-wrap gap-1.5">
@@ -806,8 +813,8 @@ export function App() {
                                 className={cn(
                                   "h-8 rounded-lg border px-2.5 text-xs font-medium transition-colors",
                                   active
-                                    ? "border-terracotta bg-terracotta-soft text-terracotta"
-                                    : "border-border bg-cream text-muted-text hover:text-ink"
+                                    ? "border-terracotta-border bg-terracotta-soft text-terracotta"
+                                    : "border-border bg-cream text-muted-text hover:border-border-strong hover:text-ink"
                                 )}
                               >
                                 {category}
@@ -847,8 +854,11 @@ export function App() {
                   {tripsError ? (
                     <div
                       role="alert"
-                      className="flex flex-col items-center gap-3 rounded-2xl border border-destructive/30 bg-card px-6 py-10 text-center"
+                      className="flex flex-col items-center gap-3 rounded-2xl border border-destructive-border bg-destructive-soft px-6 py-10 text-center"
                     >
+                      <div className="flex size-11 items-center justify-center rounded-full bg-card text-destructive ring-1 ring-destructive-border">
+                        <AlertCircle className="size-5" />
+                      </div>
                       <h2 className="font-heading text-base font-bold text-ink">
                         Could not load trips from server
                       </h2>
@@ -864,9 +874,15 @@ export function App() {
                       </Button>
                     </div>
                   ) : isInitialTripsLoad ? (
-                    <div className="flex items-center justify-center gap-2.5 rounded-2xl border border-border bg-card px-6 py-12 text-sm text-muted-text">
-                      <Loader2 className="size-4 animate-spin text-forest" />
-                      Loading Rwanda intercity departures...
+                    <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-border bg-card px-6 py-12 text-center">
+                      <img
+                        src={youRideAnimatedLogo}
+                        alt="Loading YouRide"
+                        className="h-20 w-auto"
+                      />
+                      <span className="text-sm font-medium text-muted-text">
+                        Loading Rwanda intercity departures...
+                      </span>
                     </div>
                   ) : filteredTrips.length > 0 ? (
                     <div
@@ -881,7 +897,7 @@ export function App() {
                           <div key={trip.id} className="flex flex-col gap-1.5">
                             {isJustPosted && (
                               <div className="flex items-center gap-1.5 px-1">
-                                <Badge className="h-5 rounded-full bg-forest px-2 text-[11px] font-semibold text-primary-foreground">
+                                <Badge className="h-5 rounded-full bg-brand-anchor px-2.5 text-xs font-semibold tracking-wider text-on-brand-anchor uppercase">
                                   Just posted by you
                                 </Badge>
                               </div>
@@ -907,9 +923,12 @@ export function App() {
                     </div>
                   ) : (
                     <div className="flex flex-col items-center gap-3 rounded-2xl border border-border bg-card px-6 py-12 text-center">
-                      <div className="flex size-11 items-center justify-center rounded-full bg-cream text-muted-text">
-                        <MapPin className="size-5" />
-                      </div>
+                      <img
+                        src={youRideMark}
+                        alt=""
+                        aria-hidden="true"
+                        className="h-10 w-auto"
+                      />
                       <div className="flex flex-col gap-1">
                         <h2 className="font-heading text-base font-bold text-ink">
                           No matching trips found
@@ -924,7 +943,7 @@ export function App() {
                           type="button"
                           variant="outline"
                           onClick={handleResetFilters}
-                          className="yr-btn h-10 rounded-xl border-border bg-card px-4 text-xs font-semibold text-ink"
+                          className="yr-btn h-10 rounded-xl border-border bg-card px-4 text-xs font-semibold text-ink hover:border-border-strong"
                         >
                           <RotateCcw data-icon="inline-start" />
                           Show all trips
@@ -946,6 +965,21 @@ export function App() {
           </>
         )}
       </div>
+
+      {/* Brand Footer */}
+      <footer className="mt-auto border-t border-border bg-card">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-5 sm:px-6 lg:px-8">
+          <img
+            src={youRideHorizontal}
+            alt="YouRide"
+            className="h-6 w-auto"
+          />
+          <p className="text-xs text-muted-text">
+            Rwanda intercity carpooling &amp; parcel delivery · Kigali · Musanze
+            · Huye · Rubavu · Rwamagana
+          </p>
+        </div>
+      </footer>
 
       {/* Interactive Seat / Parcel Booking Modal */}
       <TripBookingModal

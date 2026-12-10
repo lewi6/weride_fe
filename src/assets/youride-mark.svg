@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="241 231 518 358" width="518" height="358" role="img" aria-label="YouRide Logo">
+  <title>YouRide</title>
+  <g id="youride-mark">
+    <circle cx="317" cy="308" r="27.5" fill="#007D69" />
+    <circle cx="681" cy="514" r="27.5" fill="#C43E0C" />
+    <g fill="none" stroke="#0D3B49" stroke-width="43" stroke-linecap="butt" stroke-linejoin="round">
+      <path d="M 312 512 H 338 C 388 512, 416 480, 452 418 L 496 346 C 518 314, 548 310, 582 310 C 634 310, 664.5 336, 664.5 372 C 664.5 408, 636 432, 594 432 H 552 Q 533 432, 533 451 V 537" />
+      <path d="M 343 344 C 372 394, 398 416, 446 414" />
+      <path d="M 594 432 L 647 483" />
+    </g>
+  </g>
+</svg>
