@@ -15,6 +15,7 @@ import {
   ShieldCheck,
   Users,
 } from "lucide-react"
+import { motion } from "motion/react"
 
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
@@ -47,6 +48,7 @@ import {
   type TripMode,
 } from "@/data/trips"
 import { useCreateTripMutation } from "@/hooks/useYouRideQueries"
+import { YOURIDE_EASE } from "@/lib/motion"
 import { cn } from "@/lib/utils"
 
 interface PostRideFormProps {
@@ -929,7 +931,14 @@ export function PostRideForm({
               </span>
             </div>
 
-            <TripCard trip={previewTrip} mode="both" />
+            <motion.div
+              key={`${originCity}-${destinationCity}-${carryMode}`}
+              initial={{ opacity: 0.85, y: 4 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.2, ease: YOURIDE_EASE }}
+            >
+              <TripCard trip={previewTrip} mode="both" />
+            </motion.div>
           </div>
 
           {/* Estimated Earnings Card */}
@@ -968,9 +977,15 @@ export function PostRideForm({
               <span className="text-xs font-medium text-muted-text">
                 Up to per trip
               </span>
-              <span className="font-heading text-lg font-extrabold text-ink">
+              <motion.span
+                key={totalPotentialEarnings}
+                initial={{ opacity: 0.55, y: 3 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.16, ease: YOURIDE_EASE }}
+                className="font-heading text-lg font-extrabold text-ink"
+              >
                 {formatRwf(totalPotentialEarnings)}
-              </span>
+              </motion.span>
             </div>
           </div>
         </aside>

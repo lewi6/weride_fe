@@ -10,6 +10,7 @@ import {
   Users,
   X,
 } from "lucide-react"
+import { AnimatePresence, motion } from "motion/react"
 
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
@@ -22,6 +23,7 @@ import {
   type TripData,
 } from "@/data/trips"
 import { useCreateBookingMutation } from "@/hooks/useYouRideQueries"
+import { YOURIDE_EASE, YOURIDE_SPRING } from "@/lib/motion"
 import { cn } from "@/lib/utils"
 
 interface TripBookingModalProps {
@@ -82,19 +84,17 @@ export function TripBookingModal({
     return () => window.removeEventListener("keydown", handleKeyDown)
   }, [trip, onClose])
 
-  if (!trip) return null
-
   const isGoods = track === "goods" && canSendGoods
-  const maxSeats = trip.people?.seatsAvailable ?? 1
-  const maxKg = trip.goods?.capacityKg ?? 1
+  const maxSeats = trip?.people?.seatsAvailable ?? 1
+  const maxKg = trip?.goods?.capacityKg ?? 1
 
   const totalPrice = isGoods
-    ? parcelKg * (trip.goods?.pricePerKg ?? 0)
-    : seatCount * (trip.people?.pricePerSeat ?? 0)
+    ? parcelKg * (trip?.goods?.pricePerKg ?? 0)
+    : seatCount * (trip?.people?.pricePerSeat ?? 0)
 
   const currency = isGoods
-    ? (trip.goods?.currency ?? "RWF")
-    : (trip.people?.currency ?? "RWF")
+    ? (trip?.goods?.currency ?? "RWF")
+    : (trip?.people?.currency ?? "RWF")
 
   async function handleConfirmBooking() {
     if (!trip) return
@@ -125,16 +125,30 @@ export function TripBookingModal({
   }
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-ink/45 p-0 backdrop-blur-[2px] sm:items-center sm:p-4"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="booking-modal-title"
-      onClick={(e) => {
-        if (e.target === e.currentTarget) onClose()
-      }}
-    >
-      <div className="flex w-full max-w-md flex-col overflow-hidden rounded-t-2xl border border-border bg-card shadow-xl sm:rounded-2xl">
+    <AnimatePresence>
+      {trip && (
+        <motion.div
+          key="booking-backdrop"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.18, ease: YOURIDE_EASE }}
+          className="fixed inset-0 z-50 flex items-end justify-center bg-ink/45 p-0 backdrop-blur-[2px] sm:items-center sm:p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="booking-modal-title"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) onClose()
+          }}
+        >
+          <motion.div
+            key="booking-card"
+            initial={{ opacity: 0, y: 24, scale: 0.97 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 16, scale: 0.97 }}
+            transition={YOURIDE_SPRING}
+            className="flex w-full max-w-md flex-col overflow-hidden rounded-t-2xl border border-border bg-card shadow-xl sm:rounded-2xl"
+          >
         {/* Modal Header */}
         <div className="flex items-start justify-between gap-3 px-5 pt-5 pb-4">
           <div className="flex min-w-0 flex-col gap-1">
@@ -167,8 +181,17 @@ export function TripBookingModal({
         <Separator />
 
         {submitted ? (
-          <div className="flex flex-col items-center gap-4 px-5 py-7 text-center">
-            <div
+          <motion.div
+            key="booking-confirmed"
+            initial={{ opacity: 0, scale: 0.96 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={YOURIDE_SPRING}
+            className="flex flex-col items-center gap-4 px-5 py-7 text-center"
+          >
+            <motion.div
+              initial={{ scale: 0.6, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ ...YOURIDE_SPRING, delay: 0.05 }}
               className={cn(
                 "flex size-12 items-center justify-center rounded-full",
                 isGoods
@@ -177,7 +200,7 @@ export function TripBookingModal({
               )}
             >
               <CheckCircle2 className="size-6" />
-            </div>
+            </motion.div>
             <div className="flex flex-col gap-1">
               <h3 className="font-heading text-base font-bold text-ink">
                 {isGoods
@@ -203,7 +226,7 @@ export function TripBookingModal({
             >
               Back to search results
             </Button>
-          </div>
+          </motion.div>
         ) : (
           <div className="flex flex-col gap-4 px-5 py-4">
             {/* Driver trust strip */}
@@ -383,9 +406,15 @@ export function TripBookingModal({
             <div className="flex items-center justify-between gap-3">
               <div className="flex flex-col">
                 <span className="text-xs text-muted-text">Total fare</span>
-                <span className="tabular-nums-tight font-heading text-xl font-bold text-ink">
+                <motion.span
+                  key={totalPrice}
+                  initial={{ opacity: 0.55, y: 3 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.16, ease: YOURIDE_EASE }}
+                  className="tabular-nums-tight font-heading text-xl font-bold text-ink"
+                >
                   {formatRwf(totalPrice, currency)}
-                </span>
+                </motion.span>
               </div>
               <Badge
                 variant="secondary"
@@ -423,7 +452,9 @@ export function TripBookingModal({
             </Button>
           </div>
         )}
-      </div>
-    </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   )
 }
